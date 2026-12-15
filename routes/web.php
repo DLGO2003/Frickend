@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\LibraryExportController;
 use App\Models\CustomList;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -34,6 +35,10 @@ Route::middleware('auth')->group(function (): void {
     })->name('lists.show');
 
     Route::view('/perfil', 'profile')->name('profile');
+    Route::get('/perfil/exportar/{format}', LibraryExportController::class)
+        ->whereIn('format', ['json', 'csv'])
+        ->middleware('throttle:10,1')
+        ->name('profile.export');
 
     Route::post('/logout', function (Request $request): RedirectResponse {
         Auth::logout();

@@ -109,6 +109,40 @@
         </div>
     </form>
 
+    {{-- Respaldo / Exportación de biblioteca --}}
+    <div class="glass-panel space-y-4 p-6">
+        <div>
+            <h2 class="text-base font-bold text-white">Respaldo de tu biblioteca</h2>
+            <p class="mt-1 text-xs leading-relaxed text-slate-400">
+                Descarga una copia de tus películas, series (con capítulos vistos), videojuegos, calificaciones, notas y listas.
+            </p>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2">
+            <a
+                href="{{ route('profile.export', ['format' => 'json']) }}"
+                class="flex items-center justify-between gap-3 rounded-xl border border-sky-400/30 bg-sky-500/10 px-4 py-3 text-left transition hover:border-sky-400/50 hover:bg-sky-500/20"
+            >
+                <div>
+                    <p class="text-sm font-semibold text-sky-100">Exportar JSON</p>
+                    <p class="text-[11px] text-slate-400">Respaldo completo con episodios y listas</p>
+                </div>
+                <svg class="h-5 w-5 shrink-0 text-sky-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </a>
+
+            <a
+                href="{{ route('profile.export', ['format' => 'csv']) }}"
+                class="flex items-center justify-between gap-3 rounded-xl border border-emerald-400/30 bg-emerald-500/10 px-4 py-3 text-left transition hover:border-emerald-400/50 hover:bg-emerald-500/20"
+            >
+                <div>
+                    <p class="text-sm font-semibold text-emerald-100">Exportar CSV</p>
+                    <p class="text-[11px] text-slate-400">Compatible con Excel y Google Sheets</p>
+                </div>
+                <svg class="h-5 w-5 shrink-0 text-emerald-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+            </a>
+        </div>
+    </div>
+
     {{-- Zona de peligro (DELETE) --}}
     <form wire:submit.prevent="deleteAccount" class="rounded-2xl border border-rose-500/25 bg-rose-950/20 p-6 backdrop-blur-md space-y-4">
         <div>

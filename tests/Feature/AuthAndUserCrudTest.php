@@ -121,4 +121,72 @@ final class AuthAndUserCrudTest extends TestCase
         $this->assertNull(User::query()->find($user->id));
         $this->assertGuest();
     }
+
+    public function test_usuario_puede_exportar_su_biblioteca_en_json_y_csv_con_aislamiento(): void
+    {
+        $this->get(route('profile.export', ['format' => 'json']))->assertRedirect(route('login'));
+
+        $user = User::factory()->create(['name' => 'Daniel Export', 'email' => 'export@frickend.test']);
+        $other = User::factory()->create(['name' => 'Otro Usuario', 'email' => 'otro@frickend.test']);
+
+        $myMovie = \App\Models\MediaItem::query()->create([
+            'type' => \App\Enums\MediaType::Movie,
+            'external_id' => '8101',
+            'title' => 'Mi Película Favorita',
+            'release_year' => 2025,
+            'metadata' => ['genres' => ['Ciencia ficción']],
+        ]);
+
+        $otherMovie = \App\Models\MediaItem::query()->create([
+            'type' => \App\Enums\MediaType::Movie,
+            'external_id' => '8102',
+            'title' => 'Película Ajena Privada',
+        ]);
+
+        \App\Models\UserMediaTracking::query()->create([
+            'user_id' => $user->id,
+            'media_item_id' => $myMovie->id,
+            'status' => \App\Enums\TrackingStatus::Completed,
+            'progress_percent' => 100,
+            'rating' => 9,
+            'minutes_consumed' => 130,
+        ]);
+
+        \App\Models\UserMediaTracking::query()->create([
+            'user_id' => $other->id,
+            'media_item_id' => $otherMovie->id,
+            'status' => \App\Enums\TrackingStatus::Completed,
+        ]);
+
+        $dismissedMovie = \App\Models\MediaItem::query()->create([
+            'type' => \App\Enums\MediaType::Movie,
+            'external_id' => '8103',
+            'title' => 'Descartada en Ráfaga',
+        ]);
+
+        \App\Models\UserMediaTracking::query()->create([
+            'user_id' => $user->id,
+            'media_item_id' => $dismissedMovie->id,
+            'status' => \App\Enums\TrackingStatus::Dismissed,
+        ]);
+
+        $jsonResponse = $this->actingAs($user)->get(route('profile.export', ['format' => 'json']));
+        $jsonResponse->assertOk()
+            ->assertHeader('Content-Type', 'application/json; charset=UTF-8');
+
+        $payload = json_decode((string) $jsonResponse->getContent(), true);
+        $this->assertSame('1.0', $payload['schema_version']);
+        $this->assertSame(1, $payload['summary']['total_items']);
+        $this->assertSame('Mi Película Favorita', $payload['library'][0]['title']);
+        $this->assertSame(9, $payload['library'][0]['rating']);
+
+        $csvResponse = $this->actingAs($user)->get(route('profile.export', ['format' => 'csv']));
+        $csvResponse->assertOk()
+            ->assertHeader('Content-Type', 'text/csv; charset=UTF-8');
+
+        $csv = (string) $csvResponse->getContent();
+        $this->assertStringContainsString('"Mi Película Favorita";Película;2025', $csv);
+        $this->assertStringNotContainsString('Película Ajena Privada', $csv);
+        $this->assertStringNotContainsString('Descartada en Ráfaga', $csv);
+    }
 }
