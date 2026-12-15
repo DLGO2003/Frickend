@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+/*
+ * Frickend — Diseño cinematográfico Dark Mode con superficies glassmorphism
+ * y halos ambientales sutiles.
+ */
+@layer base {
+    html {
+        color-scheme: dark;
+        overflow-x: clip;
+        font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+        overflow-x: clip;
+        background-color: #070b17;
+        background-image:
+            radial-gradient(ellipse 80% 50% at 50% -15%, rgba(56, 189, 248, 0.14), transparent 65%),
+            radial-gradient(ellipse 60% 45% at 90% 10%, rgba(139, 92, 246, 0.10), transparent 60%),
+            radial-gradient(ellipse 50% 40% at 10% 80%, rgba(16, 185, 129, 0.06), transparent 60%);
+        background-attachment: fixed;
+    }
+
+    kbd {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+}
+
+@layer components {
+    .glass-panel {
+        @apply rounded-2xl border border-white/[0.10] bg-[#111a30]/65 shadow-xl shadow-black/25 backdrop-blur-md;
+    }
+
+    .glass-card {
+        @apply rounded-2xl border border-white/[0.09] bg-[#111a30]/75 shadow-lg shadow-black/30 backdrop-blur-sm transition-all duration-300;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+}
