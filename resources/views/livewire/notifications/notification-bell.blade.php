@@ -29,12 +29,12 @@
         @endif
     </button>
 
-    {{-- Panel desplegable de notificaciones --}}
+    {{-- Panel desplegable de notificaciones (ancho completo centrado en móvil, anclado a la derecha en escritorio) --}}
     <div
         x-show="open"
         x-transition.opacity
         style="display: none;"
-        class="absolute right-0 z-50 mt-2.5 w-[min(92vw,360px)] overflow-hidden rounded-2xl border border-white/10 bg-[#0b1224]/95 shadow-2xl shadow-black/70 backdrop-blur-xl"
+        class="fixed inset-x-3 top-16 z-50 overflow-hidden rounded-2xl border border-white/10 bg-[#0b1224]/95 shadow-2xl shadow-black/70 backdrop-blur-xl md:absolute md:inset-x-auto md:right-0 md:top-full md:mt-2.5 md:w-[360px]"
     >
         <div class="flex items-center justify-between gap-2 border-b border-white/[0.08] px-4 py-3">
             <div class="flex items-center gap-2">
@@ -46,18 +46,26 @@
                 @endif
             </div>
 
-            @if ($unreadCount > 0)
+            <div class="flex items-center gap-2.5">
+                @if ($unreadCount > 0)
+                    <button
+                        type="button"
+                        wire:click="markAllAsRead"
+                        class="text-[11px] font-medium text-sky-300 transition hover:text-sky-200"
+                    >
+                        Marcar leídas
+                    </button>
+                @endif
                 <button
                     type="button"
-                    wire:click="markAllAsRead"
-                    class="text-[11px] font-medium text-sky-300 transition hover:text-sky-200"
-                >
-                    Marcar leídas
-                </button>
-            @endif
+                    x-on:click="open = false"
+                    aria-label="Cerrar notificaciones"
+                    class="inline-flex h-6 w-6 items-center justify-center rounded-lg text-xs text-slate-400 transition hover:bg-white/10 hover:text-white md:hidden"
+                >✕</button>
+            </div>
         </div>
 
-        <div class="max-h-96 divide-y divide-white/[0.06] overflow-y-auto">
+        <div class="max-h-[70vh] divide-y divide-white/[0.06] overflow-y-auto md:max-h-96">
             @forelse ($notifications as $notification)
                 @php
                     $isPendingInvite = $notification->isInvitation()

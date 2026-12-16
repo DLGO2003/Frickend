@@ -38,7 +38,7 @@
 
 ## Stack tecnológico
 
-- **Backend:** PHP 8.2+, Laravel 12, MySQL 8 (SQLite en memoria para pruebas).
+- **Backend:** PHP 8.4+, Laravel 12, MySQL 8 (SQLite en memoria para pruebas).
 - **Frontend:** Livewire 3, Alpine.js, Tailwind CSS v4, Vite 7.
 - **Integraciones externas:**
   - [TMDB API](https://www.themoviedb.org/documentation/api) (películas, series, temporadas, episodios, proveedores vía `append_to_response` y portadas).

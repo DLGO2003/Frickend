@@ -132,7 +132,7 @@
                             type="button"
                             wire:click="delete({{ $list->id }})"
                             wire:confirm="¿Eliminar la lista {{ $list->name }}?"
-                            class="absolute bottom-4 right-4 rounded-lg px-2.5 py-1 text-[11px] font-medium text-rose-300 opacity-0 ring-1 ring-rose-500/25 transition group-hover:opacity-100 hover:bg-rose-500/15"
+                            class="absolute bottom-4 right-4 rounded-lg px-2.5 py-1 text-[11px] font-medium text-rose-300 opacity-100 ring-1 ring-rose-500/25 transition hover:bg-rose-500/15 md:opacity-0 md:group-hover:opacity-100"
                         >
                             Eliminar
                         </button>
